@@ -26,7 +26,9 @@ body {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  padding: 12px;
+  /* No bands above and below the scrolling page: the content scrolls to the very edges of the screen.
+     Only a notch / system bar that overlaps the page (viewport-fit=cover) is left free. */
+  padding: env(safe-area-inset-top, 0px) 12px env(safe-area-inset-bottom, 0px);
   overflow-x: hidden;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background: var(--background-color);
@@ -53,6 +55,8 @@ body {
   max-width: var(--max-content-width);
   margin: 0 auto;
   width: 100%;
+  /* The air above the title and below the last block (it used to be the padding of <body>) */
+  padding: 12px 0;
 }
 h2,
 h5,
