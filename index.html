@@ -13,6 +13,11 @@
   <body>
     <!-- Line icons. Colour comes from CSS (currentColor). -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-dots" viewBox="0 0 24 24">
+        <circle cx="12" cy="5" r="2" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="19" r="2" fill="currentColor" stroke="none" />
+      </symbol>
       <symbol id="i-info" viewBox="0 0 24 24">
         <circle cx="12" cy="6.5" r="1.6" fill="currentColor" stroke="none" />
         <path d="M12 10.5v8" />
@@ -63,6 +68,20 @@
           <div class="title-text" id="titleText">
             <h2>Clock Listening Trainer<br /></h2>
             <h6 id="version" class="version"></h6>
+          </div>
+          <button type="button" class="menu-app-btn" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="appMenu" title="Menu" aria-label="Menu">
+            <svg aria-hidden="true"><use href="#i-dots" /></svg>
+          </button>
+          <div class="app-menu hidden" id="appMenu" role="menu">
+            <button type="button" class="app-menu-item" role="menuitem" data-action="help">
+              <span id="menuHelpText">Information</span>
+            </button>
+            <button type="button" class="app-menu-item" role="menuitem" data-action="settings">
+              <span id="menuSettingsText">Settings</span>
+            </button>
+            <button type="button" class="app-menu-item" role="menuitem" data-action="about">
+              <span id="menuAboutText">About</span>
+            </button>
           </div>
         </div>
         <h5>
@@ -149,6 +168,28 @@
         <div class="developer" id="developer">
           <button type="button" id="developerPathBtn" title="Path to this page">Path</button>
           <button type="button" id="developerClearBtn" title="Clear the saved settings of this app">Clear LS</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="aboutAppModal" class="app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="app-modal-content">
+        <div class="app-modal-header">
+          <h2 class="app-modal-title" id="aboutTitle" data-app="CLT">About</h2>
+          <button type="button" id="aboutAppCloseBtn" class="app-modal-close-btn" title="Close" aria-label="Close">✕</button>
+        </div>
+        <div class="app-modal-body about-body">
+          <img class="about-icon" src="assets/icons/icon_CLT_64x64.png" alt="" />
+          <div class="about-name">Clock Listening Trainer</div>
+          <div class="about-version" id="aboutVersion"></div>
+          <p class="about-description" id="aboutDescription"></p>
+          <p class="about-author">
+            <span id="aboutAuthorLabel">Author</span>:
+            <a class="about-link" href="mailto:Oleksii.Pokormiakho.job@gmail.com">Oleksii Pokormiakho</a>
+          </p>
+          <p class="about-author">
+            <a class="about-link" href="https://www.linkedin.com/in/oleksii-pokormiakho/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </p>
         </div>
       </div>
     </div>

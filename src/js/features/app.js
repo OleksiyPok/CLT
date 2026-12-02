@@ -8,7 +8,7 @@ export function createApp({ bus, config, langLoader, timeDictLoader, store, ui, 
   function handleKeyControls(event) {
     const tag = document.activeElement?.tagName || "";
     const isTyping = ["INPUT", "TEXTAREA", "SELECT", "BUTTON"].includes(tag);
-    const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen();
+    const anyWindowOpen = ui.isAppHelpModalOpen() || ui.isSettingsModalOpen() || ui.isAboutModalOpen();
 
     if (event.key === "F1" || event.code === "F1" || event.keyCode === 112) {
       event.preventDefault();
@@ -18,7 +18,9 @@ export function createApp({ bus, config, langLoader, timeDictLoader, store, ui, 
 
     if (event.key === "Escape" || event.code === "Escape" || event.keyCode === 27) {
       event.preventDefault();
-      if (ui.isAppHelpModalOpen()) bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
+      if (ui.isMenuOpen()) ui.closeMenu();
+      else if (ui.isAboutModalOpen()) bus.emit(EventTypes.UI_ABOUT_MODAL_CLOSE);
+      else if (ui.isAppHelpModalOpen()) bus.emit(EventTypes.UI_HELP_MODAL_CLOSE);
       else if (ui.isSettingsModalOpen()) bus.emit(EventTypes.UI_SETTINGS_MODAL_CLOSE);
       else bus.emit(EventTypes.PLAYBACK_STOP);
       return;

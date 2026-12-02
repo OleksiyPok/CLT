@@ -9,6 +9,7 @@ import { cacheElements, createUiContext } from "./ui-elements.js";
 import { createUiSelects } from "./ui-selects.js";
 import { createModalHistory, createModals } from "./modals.js";
 import { createTheme } from "./theme.js";
+import { createAppMenu } from "./app-menu.js";
 
 export function createUI({ bus, store, config, langLoader, utils, timePhrase }) {
   const ctx = createUiContext({ bus, store, config, utils, langLoader, timePhrase });
@@ -16,6 +17,7 @@ export function createUI({ bus, store, config, langLoader, utils, timePhrase }) 
   // The texts changed: the theme and the copies of the controls follow
   ctx.onLabelsUpdated = (texts) => {
     theme.updateLabels(texts);
+    appMenu.updateTexts(texts);
     mirrors.sync();
   };
   const { elements, view } = ctx;
@@ -23,6 +25,7 @@ export function createUI({ bus, store, config, langLoader, utils, timePhrase }) 
   const mirrors = createUiMirrors();
   const theme = createTheme(ctx);
   const help = createHelp(ctx);
+  const appMenu = createAppMenu({ bus, getTexts: (lang) => langLoader.getTexts(lang) });
   const labels = createUiLabels(ctx);
   const rows = createUiRows(ctx, labels);
   const selects = createUiSelects(ctx);
@@ -30,8 +33,9 @@ export function createUI({ bus, store, config, langLoader, utils, timePhrase }) 
   theme.renderThemeSelectOptions();
 
   const modalHistory = createModalHistory({
-    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen(),
+    isAnyOpen: () => help.isAppHelpModalOpen() || settingsWindow.isSettingsModalOpen() || appMenu.isAboutOpen(),
     closeAll: () => {
+      appMenu.closeAbout();
       help.closeHelpModal();
       closeLiveLists();
       settingsWindow.closeSettingsModal();
@@ -111,6 +115,14 @@ export function createUI({ bus, store, config, langLoader, utils, timePhrase }) 
     bus.on(EventTypes.UI_SETTINGS_MODAL_OPEN, () => {
       settingsWindow.openSettingsModal();
       modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_ABOUT_MODAL_OPEN, () => {
+      appMenu.openAbout();
+      modalHistory.opened();
+    });
+    bus.on(EventTypes.UI_ABOUT_MODAL_CLOSE, () => {
+      appMenu.closeAbout();
+      modalHistory.closed();
     });
     bus.on(EventTypes.UI_SETTINGS_MODAL_CLOSE, () => {
       closeLiveLists();
@@ -201,6 +213,7 @@ export function createUI({ bus, store, config, langLoader, utils, timePhrase }) 
   }
 
   function init() {
+    appMenu.init();
     bindHandlers();
     bindEventSubscriptions();
     elements.fillRandomBtn?.click();
@@ -220,6 +233,9 @@ export function createUI({ bus, store, config, langLoader, utils, timePhrase }) 
     setDeveloperVisibility,
     isAppHelpModalOpen: help.isAppHelpModalOpen,
     isSettingsModalOpen: settingsWindow.isSettingsModalOpen,
+    isAboutModalOpen: appMenu.isAboutOpen,
+    isMenuOpen: appMenu.isMenuOpen,
+    closeMenu: appMenu.closeMenu,
     init,
   };
 }
